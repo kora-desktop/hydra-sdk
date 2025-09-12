@@ -413,7 +413,7 @@ namespace Ory.Client.Model
         /// </summary>
         /// <value>SkipLogoutConsent skips the logout consent screen for this client. This field can only be set from the admin API.</value>
         [DataMember(Name = "skip_logout_consent", EmitDefaultValue = true)]
-        public bool SkipLogoutConsent { get; set; }
+        public bool? SkipLogoutConsent { get; set; }
 
         /// <summary>
         /// OpenID Connect Subject Type  The &#x60;subject_types_supported&#x60; Discovery parameter contains a list of the supported subject_type values for this server. Valid types include &#x60;pairwise&#x60; and &#x60;public&#x60;.
@@ -540,93 +540,103 @@ namespace Ory.Client.Model
         /// <returns>Validation Result</returns>
         IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
-            if (this.AuthorizationCodeGrantAccessTokenLifespan != null) {
+            if (this.AuthorizationCodeGrantAccessTokenLifespan != null)
+            {
                 // AuthorizationCodeGrantAccessTokenLifespan (string) pattern
                 Regex regexAuthorizationCodeGrantAccessTokenLifespan = new Regex(@"^[0-9]+(ns|us|ms|s|m|h)$", RegexOptions.CultureInvariant);
                 if (!regexAuthorizationCodeGrantAccessTokenLifespan.Match(this.AuthorizationCodeGrantAccessTokenLifespan).Success)
                 {
-                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for AuthorizationCodeGrantAccessTokenLifespan, must match a pattern of " + regexAuthorizationCodeGrantAccessTokenLifespan, new [] { "AuthorizationCodeGrantAccessTokenLifespan" });
+                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for AuthorizationCodeGrantAccessTokenLifespan, must match a pattern of " + regexAuthorizationCodeGrantAccessTokenLifespan, new[] { "AuthorizationCodeGrantAccessTokenLifespan" });
                 }
             }
 
-            if (this.AuthorizationCodeGrantIdTokenLifespan != null) {
+            if (this.AuthorizationCodeGrantIdTokenLifespan != null)
+            {
                 // AuthorizationCodeGrantIdTokenLifespan (string) pattern
                 Regex regexAuthorizationCodeGrantIdTokenLifespan = new Regex(@"^[0-9]+(ns|us|ms|s|m|h)$", RegexOptions.CultureInvariant);
                 if (!regexAuthorizationCodeGrantIdTokenLifespan.Match(this.AuthorizationCodeGrantIdTokenLifespan).Success)
                 {
-                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for AuthorizationCodeGrantIdTokenLifespan, must match a pattern of " + regexAuthorizationCodeGrantIdTokenLifespan, new [] { "AuthorizationCodeGrantIdTokenLifespan" });
+                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for AuthorizationCodeGrantIdTokenLifespan, must match a pattern of " + regexAuthorizationCodeGrantIdTokenLifespan, new[] { "AuthorizationCodeGrantIdTokenLifespan" });
                 }
             }
 
-            if (this.AuthorizationCodeGrantRefreshTokenLifespan != null) {
+            if (this.AuthorizationCodeGrantRefreshTokenLifespan != null)
+            {
                 // AuthorizationCodeGrantRefreshTokenLifespan (string) pattern
                 Regex regexAuthorizationCodeGrantRefreshTokenLifespan = new Regex(@"^[0-9]+(ns|us|ms|s|m|h)$", RegexOptions.CultureInvariant);
                 if (!regexAuthorizationCodeGrantRefreshTokenLifespan.Match(this.AuthorizationCodeGrantRefreshTokenLifespan).Success)
                 {
-                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for AuthorizationCodeGrantRefreshTokenLifespan, must match a pattern of " + regexAuthorizationCodeGrantRefreshTokenLifespan, new [] { "AuthorizationCodeGrantRefreshTokenLifespan" });
+                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for AuthorizationCodeGrantRefreshTokenLifespan, must match a pattern of " + regexAuthorizationCodeGrantRefreshTokenLifespan, new[] { "AuthorizationCodeGrantRefreshTokenLifespan" });
                 }
             }
 
-            if (this.ClientCredentialsGrantAccessTokenLifespan != null) {
+            if (this.ClientCredentialsGrantAccessTokenLifespan != null)
+            {
                 // ClientCredentialsGrantAccessTokenLifespan (string) pattern
                 Regex regexClientCredentialsGrantAccessTokenLifespan = new Regex(@"^[0-9]+(ns|us|ms|s|m|h)$", RegexOptions.CultureInvariant);
                 if (!regexClientCredentialsGrantAccessTokenLifespan.Match(this.ClientCredentialsGrantAccessTokenLifespan).Success)
                 {
-                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for ClientCredentialsGrantAccessTokenLifespan, must match a pattern of " + regexClientCredentialsGrantAccessTokenLifespan, new [] { "ClientCredentialsGrantAccessTokenLifespan" });
+                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for ClientCredentialsGrantAccessTokenLifespan, must match a pattern of " + regexClientCredentialsGrantAccessTokenLifespan, new[] { "ClientCredentialsGrantAccessTokenLifespan" });
                 }
             }
 
-            if (this.ImplicitGrantAccessTokenLifespan != null) {
+            if (this.ImplicitGrantAccessTokenLifespan != null)
+            {
                 // ImplicitGrantAccessTokenLifespan (string) pattern
                 Regex regexImplicitGrantAccessTokenLifespan = new Regex(@"^[0-9]+(ns|us|ms|s|m|h)$", RegexOptions.CultureInvariant);
                 if (!regexImplicitGrantAccessTokenLifespan.Match(this.ImplicitGrantAccessTokenLifespan).Success)
                 {
-                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for ImplicitGrantAccessTokenLifespan, must match a pattern of " + regexImplicitGrantAccessTokenLifespan, new [] { "ImplicitGrantAccessTokenLifespan" });
+                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for ImplicitGrantAccessTokenLifespan, must match a pattern of " + regexImplicitGrantAccessTokenLifespan, new[] { "ImplicitGrantAccessTokenLifespan" });
                 }
             }
 
-            if (this.ImplicitGrantIdTokenLifespan != null) {
+            if (this.ImplicitGrantIdTokenLifespan != null)
+            {
                 // ImplicitGrantIdTokenLifespan (string) pattern
                 Regex regexImplicitGrantIdTokenLifespan = new Regex(@"^[0-9]+(ns|us|ms|s|m|h)$", RegexOptions.CultureInvariant);
                 if (!regexImplicitGrantIdTokenLifespan.Match(this.ImplicitGrantIdTokenLifespan).Success)
                 {
-                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for ImplicitGrantIdTokenLifespan, must match a pattern of " + regexImplicitGrantIdTokenLifespan, new [] { "ImplicitGrantIdTokenLifespan" });
+                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for ImplicitGrantIdTokenLifespan, must match a pattern of " + regexImplicitGrantIdTokenLifespan, new[] { "ImplicitGrantIdTokenLifespan" });
                 }
             }
 
-            if (this.JwtBearerGrantAccessTokenLifespan != null) {
+            if (this.JwtBearerGrantAccessTokenLifespan != null)
+            {
                 // JwtBearerGrantAccessTokenLifespan (string) pattern
                 Regex regexJwtBearerGrantAccessTokenLifespan = new Regex(@"^[0-9]+(ns|us|ms|s|m|h)$", RegexOptions.CultureInvariant);
                 if (!regexJwtBearerGrantAccessTokenLifespan.Match(this.JwtBearerGrantAccessTokenLifespan).Success)
                 {
-                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for JwtBearerGrantAccessTokenLifespan, must match a pattern of " + regexJwtBearerGrantAccessTokenLifespan, new [] { "JwtBearerGrantAccessTokenLifespan" });
+                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for JwtBearerGrantAccessTokenLifespan, must match a pattern of " + regexJwtBearerGrantAccessTokenLifespan, new[] { "JwtBearerGrantAccessTokenLifespan" });
                 }
             }
 
-            if (this.RefreshTokenGrantAccessTokenLifespan != null) {
+            if (this.RefreshTokenGrantAccessTokenLifespan != null)
+            {
                 // RefreshTokenGrantAccessTokenLifespan (string) pattern
                 Regex regexRefreshTokenGrantAccessTokenLifespan = new Regex(@"^[0-9]+(ns|us|ms|s|m|h)$", RegexOptions.CultureInvariant);
                 if (!regexRefreshTokenGrantAccessTokenLifespan.Match(this.RefreshTokenGrantAccessTokenLifespan).Success)
                 {
-                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for RefreshTokenGrantAccessTokenLifespan, must match a pattern of " + regexRefreshTokenGrantAccessTokenLifespan, new [] { "RefreshTokenGrantAccessTokenLifespan" });
+                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for RefreshTokenGrantAccessTokenLifespan, must match a pattern of " + regexRefreshTokenGrantAccessTokenLifespan, new[] { "RefreshTokenGrantAccessTokenLifespan" });
                 }
             }
 
-            if (this.RefreshTokenGrantIdTokenLifespan != null) {
+            if (this.RefreshTokenGrantIdTokenLifespan != null)
+            {
                 // RefreshTokenGrantIdTokenLifespan (string) pattern
                 Regex regexRefreshTokenGrantIdTokenLifespan = new Regex(@"^[0-9]+(ns|us|ms|s|m|h)$", RegexOptions.CultureInvariant);
                 if (!regexRefreshTokenGrantIdTokenLifespan.Match(this.RefreshTokenGrantIdTokenLifespan).Success)
                 {
-                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for RefreshTokenGrantIdTokenLifespan, must match a pattern of " + regexRefreshTokenGrantIdTokenLifespan, new [] { "RefreshTokenGrantIdTokenLifespan" });
+                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for RefreshTokenGrantIdTokenLifespan, must match a pattern of " + regexRefreshTokenGrantIdTokenLifespan, new[] { "RefreshTokenGrantIdTokenLifespan" });
                 }
             }
 
-            if (this.RefreshTokenGrantRefreshTokenLifespan != null) {
+            if (this.RefreshTokenGrantRefreshTokenLifespan != null)
+            {
                 // RefreshTokenGrantRefreshTokenLifespan (string) pattern
                 Regex regexRefreshTokenGrantRefreshTokenLifespan = new Regex(@"^[0-9]+(ns|us|ms|s|m|h)$", RegexOptions.CultureInvariant);
                 if (!regexRefreshTokenGrantRefreshTokenLifespan.Match(this.RefreshTokenGrantRefreshTokenLifespan).Success)
                 {
-                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for RefreshTokenGrantRefreshTokenLifespan, must match a pattern of " + regexRefreshTokenGrantRefreshTokenLifespan, new [] { "RefreshTokenGrantRefreshTokenLifespan" });
+                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for RefreshTokenGrantRefreshTokenLifespan, must match a pattern of " + regexRefreshTokenGrantRefreshTokenLifespan, new[] { "RefreshTokenGrantRefreshTokenLifespan" });
                 }
             }
 
