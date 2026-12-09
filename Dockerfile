@@ -1,6 +1,6 @@
 FROM eclipse-temurin:21-jdk-noble
 
-RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates ssh bash curl
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates ssh bash curl unzip zip xz-utils bzip2 git procps file
 
 COPY scripts/build ./scripts
 
