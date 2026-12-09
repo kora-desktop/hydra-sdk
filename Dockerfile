@@ -1,5 +1,9 @@
 FROM eclipse-temurin:21-jdk-noble
 
+# Ubuntu's root .bashrc returns early for non-interactive shells and reads unset variables,
+# which stops scripts/prep.sh (it sources it under set -u). Start it empty.
+RUN : > /root/.bashrc
+
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates ssh bash curl unzip zip xz-utils bzip2 git procps file
 
 COPY scripts/build ./scripts
@@ -61,6 +65,7 @@ RUN apt-get install -y --no-install-recommends \
 
 # dart
 RUN ./scripts/install-dart.sh
+ENV PATH="$PATH:/usr/lib/dart/bin"
 
 # elixir
 RUN	apt-get -q update && apt-get install -y -q elixir && \
