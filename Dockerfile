@@ -1,6 +1,6 @@
-FROM openjdk:21-bookworm
+FROM eclipse-temurin:21-jdk-noble
 
-RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates ssh bash
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates ssh bash curl
 
 COPY scripts/build ./scripts
 
