@@ -1,6 +1,10 @@
-FROM openjdk:21-bookworm
+FROM eclipse-temurin:21-jdk-noble
 
-RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates ssh bash
+# Ubuntu's root .bashrc returns early for non-interactive shells and reads unset variables,
+# which stops scripts/prep.sh (it sources it under set -u). Start it empty.
+RUN : > /root/.bashrc
+
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates ssh bash curl unzip zip xz-utils bzip2 git procps file
 
 COPY scripts/build ./scripts
 
@@ -20,7 +24,7 @@ RUN go version
 
 RUN mkdir -p "$GOPATH/src" "$GOPATH/bin" && chmod -R 777 "$GOPATH"
 
-RUN curl -sL https://deb.nodesource.com/setup_20.x | bash - && apt-get install -y nodejs
+RUN curl -sL https://deb.nodesource.com/setup_22.x | bash - && apt-get install -y nodejs
 # the following is a workaround for openjdk-11-jre-headless erroring due to not having a man path in slim-debian
 RUN apt-get update -y
 RUN apt-get install -y --no-install-recommends erlang-base erlang-dev python3 python3-dev python3-full python3-pip python3-venv ruby jq gnupg git gettext libffi-dev libssl-dev php composer php-curl php-dom php-xml php-simplexml php-xmlwriter maven pkg-config twine sudo apt-transport-https
@@ -61,6 +65,7 @@ RUN apt-get install -y --no-install-recommends \
 
 # dart
 RUN ./scripts/install-dart.sh
+ENV PATH="$PATH:/usr/lib/dart/bin"
 
 # elixir
 RUN	apt-get -q update && apt-get install -y -q elixir && \
@@ -70,16 +75,14 @@ RUN	apt-get -q update && apt-get install -y -q elixir && \
 RUN curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
 
 RUN rm -rf /var/lib/apt/lists/*
-RUN download_url=$(curl -s https://api.github.com/repos/go-swagger/go-swagger/releases/latest | \
-	jq -r '.assets[] | select(.name | contains("'"$(uname | tr '[:upper:]' '[:lower:]')"'_amd64")) | .browser_download_url') \
-	&& curl -o /usr/local/bin/swagger -L'#' "$download_url" \
+# A pinned release: GitHub's API rate-limits unauthenticated CI runners.
+ENV GO_SWAGGER_VERSION=v0.36.8
+RUN curl -fsSL -o /usr/local/bin/swagger "https://github.com/go-swagger/go-swagger/releases/download/${GO_SWAGGER_VERSION}/swagger_linux_amd64" \
 	&& chmod +x /usr/local/bin/swagger
 
-RUN td=$(mktemp) \
-	tdd=$(mktemp -d) \
-	download_url=$(curl -s https://api.github.com/repos/cli/cli/releases/latest | \
-	jq -r '.assets[] | select(.name | contains("'"$(uname | tr '[:upper:]' '[:lower:]')"'_386.tar.gz")) | .browser_download_url') \
-	&& curl -o $td -L'#' "$download_url" \
+ENV GH_CLI_VERSION=2.106.1
+RUN td=$(mktemp) && tdd=$(mktemp -d) \
+	&& curl -fsSL -o $td "https://github.com/cli/cli/releases/download/v${GH_CLI_VERSION}/gh_${GH_CLI_VERSION}_linux_amd64.tar.gz" \
 	&& tar -xzf $td --strip 1 -C $tdd \
 	&& mv $tdd/bin/gh /usr/local/bin/gh \
 	&& chmod +x /usr/local/bin/gh \
