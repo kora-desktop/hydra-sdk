@@ -70,16 +70,14 @@ RUN	apt-get -q update && apt-get install -y -q elixir && \
 RUN curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
 
 RUN rm -rf /var/lib/apt/lists/*
-RUN download_url=$(curl -s https://api.github.com/repos/go-swagger/go-swagger/releases/latest | \
-	jq -r '.assets[] | select(.name | contains("'"$(uname | tr '[:upper:]' '[:lower:]')"'_amd64")) | .browser_download_url') \
-	&& curl -o /usr/local/bin/swagger -L'#' "$download_url" \
+# A pinned release: GitHub's API rate-limits unauthenticated CI runners.
+ENV GO_SWAGGER_VERSION=v0.36.8
+RUN curl -fsSL -o /usr/local/bin/swagger "https://github.com/go-swagger/go-swagger/releases/download/${GO_SWAGGER_VERSION}/swagger_linux_amd64" \
 	&& chmod +x /usr/local/bin/swagger
 
-RUN td=$(mktemp) \
-	tdd=$(mktemp -d) \
-	download_url=$(curl -s https://api.github.com/repos/cli/cli/releases/latest | \
-	jq -r '.assets[] | select(.name | contains("'"$(uname | tr '[:upper:]' '[:lower:]')"'_386.tar.gz")) | .browser_download_url') \
-	&& curl -o $td -L'#' "$download_url" \
+ENV GH_CLI_VERSION=2.106.1
+RUN td=$(mktemp) && tdd=$(mktemp -d) \
+	&& curl -fsSL -o $td "https://github.com/cli/cli/releases/download/v${GH_CLI_VERSION}/gh_${GH_CLI_VERSION}_linux_amd64.tar.gz" \
 	&& tar -xzf $td --strip 1 -C $tdd \
 	&& mv $tdd/bin/gh /usr/local/bin/gh \
 	&& chmod +x /usr/local/bin/gh \
